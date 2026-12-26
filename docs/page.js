@@ -1,5 +1,5 @@
 // The Windows button always gives the newest published version: GitHub is asked once when the page opens. If it doesn't answer, the
-// address in the page is kept; that version updates itself inside the app. The macOS (beta) button has no address until some release
+// address in the page is kept; that version updates itself inside the app. The macOS (beta) button stays hidden until some release
 // holds a zip with "macos" in its name. Put that one in a pre-release: the Windows app takes the first zip of the latest release.
 const $ = (id) => document.getElementById(id);
 const windows = /Windows/i.test(navigator.userAgent);
@@ -13,9 +13,7 @@ fetch('https://api.github.com/repos/TuDesigner/vmedia-studio-releases/releases?p
     const forMac = all.flatMap((r) => r.assets).find(isMac);
     if (forMac) {
       $('mac').href = forMac.browser_download_url;
-      $('mac').removeAttribute('role');
-      $('mac').removeAttribute('aria-disabled');
-      $('maclabel').textContent = 'Tải về cho macOS';
+      $('mac').hidden = false;
       $('macnote').textContent = `Bản macOS (${size(forMac)}) là bản thử nghiệm (beta), có thể còn\u00a0lỗi.`;
       if (mac) $('meta').hidden = true;
     }

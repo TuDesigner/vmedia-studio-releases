@@ -32,7 +32,7 @@ h1 { font-size: clamp(36px, 4.3vw, 56px); font-weight: 600; line-height: 1.24; l
 .get:hover { background: var(--flare); }
 .get--mac { padding: 0 22px; border: 1px solid rgb(255 255 255 / .26); background: transparent; color: var(--text); transition: background-color .3s var(--ease), border-color .3s var(--ease); }
 .get--mac:hover { background: rgb(255 255 255 / .06); border-color: rgb(255 122 61 / .7); }
-.get--mac[aria-disabled] { border: 1px dashed rgb(255 255 255 / .22); background: transparent; color: var(--text-2); font-weight: 500; cursor: default; }
+.get[hidden] { display: none; }
 .beta { padding: 3px 9px; border: 1px solid rgb(255 122 61 / .55); border-radius: 7px; color: var(--accent); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 .meta { margin-top: 16px; color: var(--muted); font-size: 14.5px; line-height: 1.55; font-variant-numeric: tabular-nums; }
 .meta--mac { margin-top: 4px; }

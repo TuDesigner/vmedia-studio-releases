@@ -24,12 +24,18 @@ b { font-weight: 600; }
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(36px, 4.6vw, 68px); align-items: center; padding-block: clamp(28px, 5vw, 76px) 0; }
 h1 { font-size: clamp(36px, 4.3vw, 56px); font-weight: 600; line-height: 1.24; letter-spacing: -.022em; text-wrap: balance; }
 .lead { margin-top: 20px; max-width: 33em; color: var(--text-2); text-wrap: pretty; }
+.gets { display: grid; gap: 14px; width: max-content; max-width: 100%; margin-top: 34px; }
 .get {
-  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; margin-top: 34px; padding: 0 30px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 58px; padding: 0 30px; border-radius: 14px;
   background: var(--ember); color: var(--ink); font-size: 18px; font-weight: 600; text-decoration: none; transition: background-color .3s var(--ease);
 }
 .get:hover { background: var(--flare); }
+.get--mac { padding: 0 22px; border: 1px solid rgb(255 255 255 / .26); background: transparent; color: var(--text); transition: background-color .3s var(--ease), border-color .3s var(--ease); }
+.get--mac:hover { background: rgb(255 255 255 / .06); border-color: rgb(255 122 61 / .7); }
+.get--mac[aria-disabled] { border: 1px dashed rgb(255 255 255 / .22); background: transparent; color: var(--text-2); font-weight: 500; cursor: default; }
+.beta { padding: 3px 9px; border: 1px solid rgb(255 122 61 / .55); border-radius: 7px; color: var(--accent); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 .meta { margin-top: 16px; color: var(--muted); font-size: 14.5px; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.meta--mac { margin-top: 4px; }
 .shot { border: 1px solid var(--hair); border-radius: 18px; overflow: hidden; background: var(--surface); box-shadow: 0 40px 90px rgb(0 0 0 / .55); }
 .shot img { display: block; width: 100%; height: auto; }
 
@@ -72,7 +78,7 @@ li b, .after b { color: var(--text); }
 @media (max-width: 760px) {
   body { font-size: 16.5px; }
   .top { padding-block: 20px; }
-  .get { display: flex; }
+  .gets { width: auto; }
   .ways { grid-template-columns: minmax(0, 1fr); }
   .way { padding: 28px 0 32px; }
   .way + .way { padding-inline: 0; border-left: 0; border-top: 1px solid var(--hair); }
